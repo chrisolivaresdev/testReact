@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Activity, ExternalLink, ShieldCheck } from 'lucide-react';
+import { LogOut, Activity, ExternalLink, ShieldCheck, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { healthApi } from '../services/api';
 
@@ -61,22 +61,35 @@ export const Dashboard: React.FC = () => {
 
           {error && (
             <div className="connection-card" style={{ borderColor: 'var(--error)' }}>
-              <div className="error-message">{error}</div>
+              <div className="error-message">
+                <AlertCircle size={18} />
+                <span>{error}</span>
+              </div>
+            </div>
+          )}
+
+          {loading && !healthData && (
+            <div className="connection-card">
+              <div className="connection-status" style={{ width: '100%' }}>
+                <div className="skeleton" style={{ width: '40%', height: '20px', marginBottom: '8px' }} />
+                <div className="skeleton" style={{ width: '70%', height: '14px' }} />
+              </div>
             </div>
           )}
 
           {healthData && (
             <div className="connection-card">
               <div className="connection-status">
-                <span className="status-badge">
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'var(--success)' }} />
+                <span className="status-badge" style={{ animation: 'scaleIn 0.3s ease-out' }}>
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'var(--success)', boxShadow: '0 0 8px var(--success)' }} />
                   Conexión Exitosa
                 </span>
-                <div style={{ marginTop: '0.5rem', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-                  Versión: {healthData.version} | Entorno: {healthData.env}
+                <div style={{ marginTop: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.875rem', display: 'flex', gap: '1rem' }}>
+                  <span><strong>Versión:</strong> {healthData.version}</span>
+                  <span><strong>Entorno:</strong> {healthData.env}</span>
                 </div>
               </div>
-              <ExternalLink color="var(--text-secondary)" size={20} />
+              <ExternalLink color="var(--primary)" size={20} />
             </div>
           )}
         </div>

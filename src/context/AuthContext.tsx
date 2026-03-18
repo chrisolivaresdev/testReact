@@ -3,6 +3,7 @@ import { api } from '../services/api';
 
 interface AuthContextType {
   isAuthenticated: boolean;
+  isInitializing: boolean;
   login: (access: string, refresh: string) => void;
   logout: () => Promise<void>;
 }
@@ -11,12 +12,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isInitializing, setIsInitializing] = useState<boolean>(true);
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
     if (token) {
       setIsAuthenticated(true);
     }
+    setIsInitializing(false);
   }, []);
 
   const login = (access: string, refresh: string) => {
@@ -39,7 +42,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, isInitializing, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

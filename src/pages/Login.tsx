@@ -47,45 +47,44 @@ export const Login: React.FC = () => {
         <h2>Bienvenido de Nuevo</h2>
         <p className="subtitle">Inicia sesión para continuar</p>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate={false}>
           <div className="form-group">
-            <label>Correo Electrónico</label>
-            <div style={{ position: 'relative' }}>
+            <label htmlFor="email">Correo Electrónico</label>
+            <div className="input-container">
               <input
+                id="email"
                 type="email"
                 placeholder="tu@correo.com"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
                 disabled={loading}
+                required
               />
-              <Mail 
-                size={20} 
-                style={{ position: 'absolute', right: 12, top: 14, color: 'var(--text-secondary)' }} 
-              />
+              <Mail className="input-icon" size={20} />
             </div>
           </div>
 
           <div className="form-group">
-            <label>Contraseña</label>
-            <div style={{ position: 'relative' }}>
+            <label htmlFor="password">Contraseña</label>
+            <div className="input-container">
               <input
+                id="password"
                 type="password"
                 placeholder="••••••••"
                 value={contrasena}
                 onChange={(e) => setContrasena(e.target.value)}
                 disabled={loading}
+                required
+                minLength={6}
               />
-              <Lock 
-                size={20} 
-                style={{ position: 'absolute', right: 12, top: 14, color: 'var(--text-secondary)' }} 
-              />
+              <Lock className="input-icon" size={20} />
             </div>
           </div>
 
           {error && (
             <div className="error-message">
               <AlertCircle size={16} />
-              {error}
+              <span>{error}</span>
             </div>
           )}
 

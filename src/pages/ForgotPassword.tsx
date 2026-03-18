@@ -48,28 +48,27 @@ export const ForgotPassword: React.FC = () => {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate={false}>
             <div className="form-group">
-              <label>Correo Electrónico</label>
-              <div style={{ position: 'relative' }}>
+              <label htmlFor="recovery-email">Correo Electrónico</label>
+              <div className="input-container">
                 <input
+                  id="recovery-email"
                   type="email"
                   placeholder="tu@correo.com"
                   value={correo}
                   onChange={(e) => setCorreo(e.target.value)}
                   disabled={loading}
+                  required
                 />
-                <Mail 
-                  size={20} 
-                  style={{ position: 'absolute', right: 12, top: 14, color: 'var(--text-secondary)' }} 
-                />
+                <Mail className="input-icon" size={20} />
               </div>
             </div>
 
             {error && (
               <div className="error-message" style={{ marginBottom: '1.25rem' }}>
                 <AlertCircle size={16} />
-                {error}
+                <span>{error}</span>
               </div>
             )}
 
